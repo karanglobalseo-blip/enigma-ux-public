@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build artifacts (app.js + chunks/ are tracked for extension loading)
+# extension/sidepanel/app.js is tracked intentionally
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Analysis output (user-generated)
+enigmaux_analysis.md
+
+# Internal planning docs
+implementation_plan.md
+
+# Local assets (logo, fonts)
+Font/
+
+# Firebase
+.firebase/
+*.zip
+
+# Archive
+archive/
+
+

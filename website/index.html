@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enigma UX — AI-Powered UX Audit in Your Browser</title>
+  <meta name="description" content="Open source Chrome extension that evaluates web pages using synthetic user profiles, Nielsen's 10 Usability Heuristics, and vision analysis — powered by local AI or cloud APIs (Gemini, OpenAI, Claude). 100% private, BYOK.">
+  <meta name="keywords" content="UX audit, usability heuristics, Chrome extension, Ollama, Gemini, OpenAI, Claude, local AI, cloud AI, vision analysis, accessibility, Nielsen, open source, Enigma UX, BYOK">
+  <meta name="author" content="Enigma UX">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://github.com/karanglobalseo-blip/enigma-ux/">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/karanglobalseo-blip/enigma-ux/">
+  <meta property="og:title" content="Enigma UX — AI-Powered UX Audit">
+  <meta property="og:description" content="Open source Chrome extension for UX evaluation. Local AI, Nielsen's 10 Heuristics, synthetic user profiles. 100% private.">
+  <meta property="og:image" content="https://github.com/karanglobalseo-blip/enigma-ux/assets/og-image.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Enigma UX — AI-Powered UX Audit">
+  <meta name="twitter:description" content="Open source Chrome extension for UX evaluation. Local AI, 100% private.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css?v=1.9.2">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Enigma UX",
+    "description": "AI-powered UX audit Chrome extension using local AI and Nielsen's 10 Usability Heuristics",
+    "url": "https://github.com/karanglobalseo-blip/enigma-ux",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Chrome",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "license": "https://opensource.org/licenses/MIT",
+    "author": { "@type": "Organization", "name": "Enigma UX", "url": "https://github.com/Enigma UX" },
+    "softwareVersion": "1.9.0",
+    "downloadUrl": "https://github.com/karanglobalseo-blip/enigma-ux"
+  }
+  </script>
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPKF75CVD1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LPKF75CVD1');
+  </script>
+</head>
+<body>
+
+  <!-- ─── Navigation ─── -->
+  <nav class="nav">
+    <div class="container">
+      <a href="#" class="nav-logo">
+        <img src="assets/logo.svg" alt="Enigma UX" height="22" class="logo-img">
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features" class="nav-link-desktop" data-i18n="navFeatures">Features</a></li>
+        <li><a href="#how-it-works" class="nav-link-desktop" data-i18n="navHow">How It Works</a></li>
+        <li><a href="#privacy" class="nav-link-desktop" data-i18n="navPrivacy">Privacy</a></li>
+        <li><button class="theme-btn" onclick="cycleTheme()" id="theme-toggle" title="Toggle theme">☀️</button></li>
+        <li>
+          <div class="lang-picker" id="lang-picker-nav">
+            <button class="lang-picker__trigger" onclick="toggleLangPicker('lang-picker-nav')">
+              <span class="lang-picker__label">EN</span>
+              <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="lang-picker__menu">
+              <button onclick="pickLang('en')">English</button>
+              <button onclick="pickLang('tr')">Türkçe</button>
+              <button onclick="pickLang('de')">Deutsch</button>
+              <button onclick="pickLang('zh')">中文</button>
+              <button onclick="pickLang('fr')">Français</button>
+              <button onclick="pickLang('it')">Italiano</button>
+            </div>
+          </div>
+        </li>
+        <li><a href="https://github.com/karanglobalseo-blip/enigma-ux" class="nav-cta" target="_blank">GitHub ★</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ─── Hero ─── -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-badges fade-in">
+        <span class="badge"><span class="dot"></span> <span data-i18n="heroBadgePrivacy">100% Private</span></span>
+        <span class="badge"><span data-i18n="heroBadgeOpenSource">Open Source</span></span>
+        <span class="badge badge-new">v1.9.0 — Flow Builder + Multi-Flow Saves</span>
+      </div>
+
+      <h1 class="fade-in" data-i18n="heroTagline">AI-powered UX audit in your browser.</h1>
+
+      <p class="hero-subtitle fade-in" data-i18n="heroSubtitle">
+        Open source Chrome extension that evaluates web pages using synthetic user profiles, Nielsen's 10 Usability Heuristics, WCAG audit, and vision analysis — powered by local AI or your own API key.
+      </p>
+
+      <div class="hero-ctas fade-in">
+        <a href="https://github.com/karanglobalseo-blip/enigma-ux" class="btn-primary" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2a10 10 0 0 1 8.66 5h-5.34" stroke="currentColor" stroke-width="2"/><path d="M3.34 7A10 10 0 0 0 2 12h5.34" stroke="currentColor" stroke-width="2"/><path d="M12 22a10 10 0 0 1-5.34-15" stroke="currentColor" stroke-width="2"/></svg>
+          <span data-i18n="heroCtaInstall">Add to Chrome</span>
+        </a>
+        <a href="https://github.com/karanglobalseo-blip/enigma-ux" class="btn-secondary" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span data-i18n="heroCtaGithub">View on GitHub</span>
+        </a>
+      </div>
+      <div class="hero-version fade-in" id="version-badge"></div>
+    </div>
+  </section>
+
+  <!-- ─── Features ─── -->
+  <section id="features">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2 data-i18n="featuresTitle">Features</h2>
+        <p data-i18n="featuresSubtitle">Everything you need for comprehensive UX evaluation.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card fade-in">
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sx-blue)"><path d="M12 2a4 4 0 0 1 4 4v1a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2V6a4 4 0 0 1 4-4z"/><rect x="5" y="14" width="14" height="8" rx="2"/><path d="M9 18h6"/></svg></div>
+          <h3 data-i18n="feature1Title">Multi-Provider AI</h3>
+          <p data-i18n="feature1Desc">Local via Ollama (free) or cloud with your own API key — Gemini, OpenAI, or Claude. BYOK, no middleman.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sx-blue)"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg></div>
+          <h3 data-i18n="feature2Title">Nielsen's 10 Heuristics</h3>
+          <p data-i18n="feature2Desc">Industry-standard UX evaluation framework with weighted scoring and actionable recommendations.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-new">New</span>
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sx-blue)"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3 data-i18n="feature3Title">WCAG Audit (axe-core)</h3>
+          <p data-i18n="feature3Desc">Automated WCAG 2.2 AA compliance testing. Violations with impact severity, affected elements, and fix references.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-new">New</span>
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sx-blue)"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg></div>
+          <h3 data-i18n="feature4Title">Custom User Profiles</h3>
+          <p data-i18n="feature4Desc">Create up to 5 custom personas with age, tech level, accessibility needs, and goals — alongside 3 built-in profiles.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-new">New</span>
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sx-blue)"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
+          <h3 data-i18n="feature5Title">Custom Analysis Mode</h3>
+          <p data-i18n="feature5Desc">Quick, Deep, or Custom — pick specific heuristics via toggle chips. Dynamic time estimates based on your selection.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sx-blue)"><rect x="2" y="3" width="20" height="14" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M2 17l3.5-3.5a1 1 0 0 1 1.4 0L12 18"/></svg></div>
+          <h3 data-i18n="feature6Title">Vision Analysis</h3>
+          <p data-i18n="feature6Desc">Full-page screenshot capture. AI evaluates visual hierarchy, color harmony, and CTA visibility alongside DOM data.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sx-blue)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6M9 15l3 3 3-3"/></svg></div>
+          <h3 data-i18n="feature7Title">PDF & Markdown Export</h3>
+          <p data-i18n="feature7Desc">Professional reports with scores, code fixes, cost estimates, and priority matrix. Share with stakeholders.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sx-blue)"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+          <h3 data-i18n="feature8Title">Detailed Scoring</h3>
+          <p data-i18n="feature8Desc">0-100 scores per heuristic with code fix suggestions, quick win indicators, and priority matrix.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sx-blue)"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h3 data-i18n="feature9Title">Complete Privacy</h3>
+          <p data-i18n="feature9Desc">BYOK model — API keys stay in your browser. No middleman, no telemetry, no data collection.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-new">New</span>
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sx-blue)"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/><circle cx="15" cy="15" r="2" fill="currentColor" opacity=".5"/><circle cx="15" cy="9" r="3" fill="currentColor" opacity=".3"/></svg></div>
+          <h3 data-i18n="feature10Title">Issue Heatmap</h3>
+          <p data-i18n="feature10Desc">Toggle a live heatmap overlay on the analyzed page. Critical issues glow red, moderate yellow, minor green — see problem density at a glance.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-new">New</span>
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sx-blue)"><path d="M15 15l-2 5L9 9l11 4-5 2z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+          <h3 data-i18n="feature11Title">Hover-to-Highlight</h3>
+          <p data-i18n="feature11Desc">Hover any issue in the report to instantly highlight the affected element on the live page with severity-colored borders and tooltips.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-new">New</span>
+          <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sx-blue)"><rect x="2" y="3" width="6" height="5" rx="1"/><rect x="16" y="3" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><path d="M5 8v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M12 13v3"/></svg></div>
+          <h3 data-i18n="feature12Title">Flow Builder</h3>
+          <p data-i18n="feature12Desc">Visual canvas to map multi-page user journeys. Connect pages, add notes, run cross-page UX analysis, save & load multiple flows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Compare ─── -->
+  <section id="compare" class="screenshot-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2 data-i18n="compareTitle">Local vs Cloud</h2>
+        <p data-i18n="compareSubtitle">Choose the setup that fits your workflow.</p>
+      </div>
+
+      <div class="compare-table fade-in">
+        <div class="compare-header">
+          <div class="compare-col-label"></div>
+          <div class="compare-col-head">Local AI<span class="compare-sub">Ollama · LM Studio</span></div>
+          <div class="compare-col-head">Cloud API<span class="compare-sub">Gemini · OpenAI · Claude</span></div>
+        </div>
+        <div class="compare-body">
+          <div class="compare-row">
+            <div class="compare-col-label" data-i18n="compareQuick">Quick (3 heuristics)</div>
+            <div class="compare-col">~12-20 min</div>
+            <div class="compare-col compare-highlight">~2-3 min</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-col-label" data-i18n="compareDeep">Deep (10 heuristics)</div>
+            <div class="compare-col">~40-60 min</div>
+            <div class="compare-col compare-highlight">~5-8 min</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-col-label" data-i18n="compareCustom">Custom mode</div>
+            <div class="compare-col">~4 min × heuristic</div>
+            <div class="compare-col compare-highlight">~30s × heuristic</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-col-label" data-i18n="compareCost">Cost</div>
+            <div class="compare-col compare-free">Free</div>
+            <div class="compare-col">~$0.05 – $0.30</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-col-label" data-i18n="comparePrivacy">Privacy</div>
+            <div class="compare-col compare-free">100% on-device</div>
+            <div class="compare-col">Your key, direct API</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-col-label" data-i18n="compareSetup">Setup</div>
+            <div class="compare-col">Install Ollama + model</div>
+            <div class="compare-col compare-highlight">API key only</div>
+          </div>
+        </div>
+      </div>
+      <p class="compare-note" data-i18n="compareNote">Times shown per profile. Selecting multiple profiles multiplies the duration proportionally.</p>
+    </div>
+  </section>
+  <!-- ─── How It Works ─── -->
+  <section id="how-it-works" class="screenshot-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2 data-i18n="howTitle">How It Works</h2>
+        <p data-i18n="howSubtitle">Get started in under 5 minutes.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step fade-in">
+          <div class="step-number">1</div>
+          <h3 data-i18n="howStep1Title">1. Choose Your AI</h3>
+          <p><strong>Local (free):</strong> Install <a href="https://ollama.com" target="_blank">Ollama</a> and pull a model. <strong>Cloud:</strong> Enter your Gemini, OpenAI, or Claude API key in Settings.</p>
+        </div>
+        <div class="step fade-in">
+          <div class="step-number">2</div>
+          <h3 data-i18n="howStep2Title">2. Add the Extension</h3>
+          <p>Install Enigma UX from the <a href="https://github.com/karanglobalseo-blip/enigma-ux" target="_blank">Chrome Web Store</a> or from the <a href="https://github.com/karanglobalseo-blip/enigma-ux" target="_blank">GitHub repo</a>.</p>
+        </div>
+        <div class="step fade-in">
+          <div class="step-number">3</div>
+          <h3 data-i18n="howStep3Title">3. Analyze Any Page</h3>
+          <p data-i18n="howStep3Desc">Open the side panel, select Quick, Deep, or Custom mode, and hit Analyze. Get scores, WCAG audit, code fixes, and exportable reports.</p>
+        </div>
+      </div>
+      <p class="setup-note fade-in" style="text-align: center; font-size: 13px; color: #71717a; margin-top: 24px; line-height: 1.7;">
+        Ollama users: run <code style="background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 4px; font-size: 12px;">launchctl setenv OLLAMA_ORIGINS "*"</code> (macOS) or <code style="background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 4px; font-size: 12px;">export OLLAMA_ORIGINS="*"</code> (Linux) then restart Ollama.<br>
+        See the <a href="https://github.com/karanglobalseo-blip/enigma-ux#-quick-start" target="_blank">full setup guide</a> for details.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── Screenshot ─── -->
+  <section id="screenshot">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2 data-i18n="screenshotTitle">See It in Action</h2>
+        <p data-i18n="screenshotSubtitle">A clean, professional interface in your browser's side panel.</p>
+      </div>
+      <div class="screenshot-wrapper fade-in">
+        <img src="assets/screenshot.png" alt="Enigma UX Chrome extension side panel showing UX analysis results" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Privacy & Security ─── -->
+  <section id="privacy" class="screenshot-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2 data-i18n="privacyTitle">Privacy & Security</h2>
+        <p data-i18n="privacySubtitle">Built with a privacy-first architecture. No exceptions.</p>
+      </div>
+
+      <div class="privacy-grid">
+        <div class="privacy-item fade-in">
+          <div class="privacy-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <p data-i18n="privacyItem1">Local mode runs entirely on your machine. Cloud mode uses your own API key directly — no middleman</p>
+        </div>
+        <div class="privacy-item fade-in">
+          <div class="privacy-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9.5 12.5 2 2 4-4"/></svg></div>
+          <p data-i18n="privacyItem2">No telemetry, no analytics, no tracking in the extension</p>
+        </div>
+        <div class="privacy-item fade-in">
+          <div class="privacy-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <p data-i18n="privacyItem3">Automated security scanning with Dependabot & CodeQL</p>
+        </div>
+        <div class="privacy-item fade-in">
+          <div class="privacy-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <p data-i18n="privacyItem4">Open source — inspect every line of code yourself</p>
+        </div>
+      </div>
+
+      <div style="text-align:center">
+        <a href="https://github.com/karanglobalseo-blip/enigma-ux/blob/main/PRIVACY.md" class="btn-secondary" target="_blank" data-i18n="privacyReadMore">Read our Privacy Policy</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Open Source ─── -->
+  <section id="open-source" class="oss-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2 data-i18n="ossTitle">Open Source</h2>
+        <p data-i18n="ossSubtitle">Built in the open. Contributions welcome.</p>
+      </div>
+
+      <p class="oss-desc fade-in" data-i18n="ossDesc">Enigma UX is MIT licensed. Fork it, extend it, make it yours.</p>
+
+      <div class="oss-ctas fade-in">
+        <a href="https://github.com/karanglobalseo-blip/enigma-ux" class="btn-primary" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span data-i18n="ossCta">Star on GitHub</span>
+        </a>
+        <a href="https://github.com/karanglobalseo-blip/enigma-ux/blob/main/docs/CONTRIBUTING.md" class="btn-secondary" target="_blank" data-i18n="ossContribute">Contributing Guide</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Works With ─── -->
+  <section id="works-with" style="padding: 56px 0;">
+    <div class="container">
+      <p class="providers-label fade-in" data-i18n="worksWithLabel">Works with</p>
+      <div class="providers-row fade-in">
+        <a href="https://ollama.com" target="_blank" class="provider-logo" title="Ollama">
+          <svg viewBox="0 0 200 50" height="28"><text x="0" y="38" fill="currentColor" font-family="Inter,sans-serif" font-weight="800" font-size="40">ollama</text></svg>
+        </a>
+        <a href="https://ai.google.dev" target="_blank" class="provider-logo" title="Google Gemini">
+          <svg viewBox="0 0 200 50" height="28"><text x="0" y="38" fill="currentColor" font-family="Inter,sans-serif" font-weight="700" font-size="36">Gemini</text></svg>
+        </a>
+        <a href="https://openai.com" target="_blank" class="provider-logo" title="OpenAI">
+          <svg viewBox="0 0 200 50" height="28"><text x="0" y="38" fill="currentColor" font-family="Inter,sans-serif" font-weight="700" font-size="36">OpenAI</text></svg>
+        </a>
+        <a href="https://anthropic.com" target="_blank" class="provider-logo" title="Anthropic Claude">
+          <svg viewBox="0 0 220 50" height="28"><text x="0" y="38" fill="currentColor" font-family="Inter,sans-serif" font-weight="700" font-size="36">Claude</text></svg>
+        </a>
+        <a href="https://llama.meta.com" target="_blank" class="provider-logo" title="Meta Llama">
+          <svg viewBox="0 0 200 50" height="28"><text x="0" y="38" fill="currentColor" font-family="Inter,sans-serif" font-weight="700" font-size="36">Llama</text></svg>
+        </a>
+        <a href="https://github.com/dequelabs/axe-core" target="_blank" class="provider-logo" title="axe-core WCAG">
+          <svg viewBox="0 0 220 50" height="28"><text x="0" y="38" fill="currentColor" font-family="Inter,sans-serif" font-weight="700" font-size="36">axe-core</text></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Support ─── -->
+  <section id="support" style="padding: 40px 0;">
+    <div class="container">
+      <div class="fade-in" style="
+        max-width: 520px;
+        margin: 0 auto;
+        text-align: center;
+        background: var(--sx-bg-card);
+        border: 1px solid var(--sx-border);
+        border-radius: 12px;
+        padding: 28px 24px;
+      ">
+        <p style="font-size: 14px; font-weight: 600; color: var(--sx-text-primary); margin: 0 0 4px;" data-i18n="supportTitle">Support Enigma UX development</p>
+        <p style="font-size: 12px; color: var(--sx-text-tertiary); margin: 0 0 16px;" data-i18n="supportDesc">If you find Enigma UX useful, consider supporting its development.</p>
+
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="
+            display: flex; align-items: center; gap: 10px;
+            background: var(--sx-bg-secondary);
+            border: 1px solid var(--sx-border);
+            border-radius: 8px;
+            padding: 8px 12px;
+          ">
+            <span style="font-size: 11px; font-weight: 600; color: var(--sx-text-secondary); min-width: 32px;">ETH</span>
+            <code id="eth-addr" style="flex:1; font-size: 11px; color: var(--sx-text-tertiary); font-family: 'SF Mono', Monaco, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">0x2612b77E5ee1b5feeDdD5eC08731749bC2217F54</code>
+            <button onclick="copyAddr('eth-addr', this)" style="
+              padding: 4px 10px; border: 1px solid var(--sx-border); border-radius: 5px;
+              background: transparent; color: var(--sx-text-tertiary); font-size: 10px;
+              cursor: pointer; font-family: inherit; transition: all 150ms ease; white-space: nowrap;
+            ">Copy</button>
+          </div>
+          <div style="
+            display: flex; align-items: center; gap: 10px;
+            background: var(--sx-bg-secondary);
+            border: 1px solid var(--sx-border);
+            border-radius: 8px;
+            padding: 8px 12px;
+          ">
+            <span style="font-size: 11px; font-weight: 600; color: var(--sx-text-secondary); min-width: 32px;">SOL</span>
+            <code id="sol-addr" style="flex:1; font-size: 11px; color: var(--sx-text-tertiary); font-family: 'SF Mono', Monaco, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">3GFG3AEv7oEiJMns1QmoJTeLaPgzZmhXUoCpSdntzyBk</code>
+            <button onclick="copyAddr('sol-addr', this)" style="
+              padding: 4px 10px; border: 1px solid var(--sx-border); border-radius: 5px;
+              background: transparent; color: var(--sx-text-tertiary); font-size: 10px;
+              cursor: pointer; font-family: inherit; transition: all 150ms ease; white-space: nowrap;
+            ">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    function copyAddr(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied';
+        btn.style.color = '#22c55e';
+        setTimeout(() => { btn.textContent = 'Copy'; btn.style.color = ''; }, 2000);
+      });
+    }
+  </script>
+
+  <!-- ─── Footer ─── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo.svg" alt="Enigma UX" class="logo-img">
+          <p data-i18n="footerTagline">AI-powered UX audit.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footerResources">Resources</h4>
+          <ul>
+            <li><a href="https://github.com/karanglobalseo-blip/enigma-ux/blob/main/docs/getting-started.md" target="_blank" data-i18n="footerDocs">Documentation</a></li>
+            <li><a href="https://github.com/karanglobalseo-blip/enigma-ux/blob/main/CHANGELOG.md" target="_blank" data-i18n="footerChangelog">Changelog</a></li>
+            <li><a href="https://github.com/karanglobalseo-blip/enigma-ux/blob/main/docs/getting-started.md" target="_blank" data-i18n="footerGettingStarted">Getting Started</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footerLegal">Legal</h4>
+          <ul>
+            <li><a href="https://github.com/karanglobalseo-blip/enigma-ux/blob/main/PRIVACY.md" target="_blank" data-i18n="footerPrivacyPolicy">Privacy Policy</a></li>
+            <li><a href="https://github.com/karanglobalseo-blip/enigma-ux/blob/main/SECURITY.md" target="_blank" data-i18n="footerSecurityPolicy">Security Policy</a></li>
+            <li><a href="https://github.com/karanglobalseo-blip/enigma-ux/blob/main/LICENSE" target="_blank" data-i18n="footerLicense">MIT License</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footerCommunity">Community</h4>
+          <ul>
+            <li><a href="https://github.com/karanglobalseo-blip/enigma-ux" target="_blank" data-i18n="footerGithub">GitHub</a></li>
+            <li><a href="https://github.com/karanglobalseo-blip/enigma-ux/issues" target="_blank" data-i18n="footerIssues">Issues</a></li>
+            <li><a href="https://github.com/karanglobalseo-blip/enigma-ux/blob/main/docs/CONTRIBUTING.md" target="_blank" data-i18n="footerContributing">Contributing</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footerCopyright">© 2026 Enigma UX. Open source under MIT License.</p>
+        <div class="lang-picker lang-picker--up" id="lang-picker-footer">
+          <button class="lang-picker__trigger" onclick="toggleLangPicker('lang-picker-footer')">
+            <span class="lang-picker__label">EN</span>
+            <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="lang-picker__menu">
+            <button onclick="pickLang('en')">English</button>
+            <button onclick="pickLang('tr')">Türkçe</button>
+            <button onclick="pickLang('de')">Deutsch</button>
+            <button onclick="pickLang('zh')">中文</button>
+            <button onclick="pickLang('fr')">Français</button>
+            <button onclick="pickLang('it')">Italiano</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="i18n.js?v=1.9.2"></script>
+  <script src="script.js?v=1.9.2"></script>
+</body>
+</html>

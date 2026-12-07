@@ -1,0 +1,50 @@
+{
+  "name": "enigma-ux",
+  "version": "1.0.0",
+  "description": "Enigma UX — AI-powered UX audit in your browser. Open source.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node esbuild.config.js",
+    "build:edge": "node esbuild.config.js",
+    "build:watch": "node esbuild.config.js --watch",
+    "lint": "eslint src/ extension/",
+    "lint:ext": "npx web-ext lint --source-dir=extension/",
+    "format": "prettier --write \"src/**/*.js\" \"extension/**/*.js\"",
+    "test": "node test-regression.mjs",
+    "dev": "npm run build:watch"
+  },
+  "keywords": [
+    "ux",
+    "usability",
+    "heuristics",
+    "nielsen",
+    "chrome-extension",
+    "ai",
+    "ollama",
+    "accessibility",
+    "synthetic-users",
+    "open-source"
+  ],
+  "author": "karanglobalseo-blip",
+  "license": "MIT",
+  "homepage": "https://github.com/karanglobalseo-blip/enigma-ux",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/karanglobalseo-blip/enigma-ux.git"
+  },
+  "bugs": {
+    "url": "https://github.com/karanglobalseo-blip/enigma-ux/issues"
+  },
+  "devDependencies": {
+    "axe-core": "^4.11.4",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.4.0",
+    "web-ext": "^8.4.0"
+  },
+  "dependencies": {
+    "jspdf": "^4.2.1",
+    "lit": "^3.2.0"
+  }
+}

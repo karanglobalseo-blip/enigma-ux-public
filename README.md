@@ -1,0 +1,294 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="extension/assets/logo.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="extension/assets/logo-dark.svg" />
+    <img src="extension/assets/logo-dark.svg" alt="EnigmaUX" height="48" />
+  </picture>
+</p>
+
+<p align="center"><strong>AI-powered UX audit in your browser. Open source.</strong></p>
+
+
+
+<p align="center">
+  <a href="https://github.com/karanglobalseo-blip/enigma-ux">Chrome Web Store</a> ·
+  <a href="https://github.com/karanglobalseo-blip/enigma-ux">Website</a> ·
+  <a href="docs/getting-started.md">Documentation</a> ·
+  <a href="docs/CONTRIBUTING.md">Contributing</a> ·
+  <a href="https://github.com/karanglobalseo-blip/enigma-ux/releases">Releases</a> ·
+  <a href="https://github.com/karanglobalseo-blip/enigma-ux/issues">Issues</a>
+</p>
+
+---
+
+## What is EnigmaUX?
+
+EnigmaUX is an open-source Chromium extension for Chrome and Microsoft Edge that evaluates web pages using **synthetic user profiles** and **Nielsen's 10 Usability Heuristics** — powered by local or cloud AI.
+
+Run locally with Ollama for free, or use your own API key with Gemini, OpenAI, NVIDIA NIM, or Claude.
+
+## Features
+
+- **Multi-Provider AI** — Ollama (local), Google Gemini, OpenAI GPT-5, NVIDIA NIM, Anthropic Claude
+- **Dual-Model Analysis** — Optionally run a local text model and NVIDIA NIM vision model in parallel, then merge their findings deterministically
+- **Vision Analysis** — Full-page screenshot capture for visual layout evaluation
+- **Nielsen's 10 Heuristics** — Industry-standard UX evaluation framework
+- **Synthetic User Profiles** — 3 built-in + up to 5 custom personas (age, tech level, accessibility needs, goals)
+- **WCAG Audit (axe-core)** — Automated WCAG 2.2 AA compliance testing with impact severity and fix references
+- **Issue Heatmap** — Toggle a live heatmap overlay on the analyzed page showing issue density by severity
+- **Hover-to-Highlight** — Hover any issue in the report to highlight the affected element directly on the page
+- **Annotated Screenshots** — Viewport captures with numbered severity markers at issue element positions
+- **Detailed Scoring** — 0-100 scores per heuristic with actionable recommendations
+- **Code Fixes** — Concrete before/after code suggestions for each issue
+- **Quick Wins** — Priority matrix highlights high-impact, easy-fix issues
+- **Cost Tracking** — Real-time API cost estimation with verified pricing
+- **PDF & Markdown Export** — Professional reports for stakeholders
+- **100% Private** — BYOK (Bring Your Own Key) — no middleman, no data collection
+- **Quick, Deep & Custom Modes** — 3-heuristic scan, full 10-heuristic analysis, or pick your own
+- **Dynamic Time Estimates** — Realistic duration based on profile count × heuristics × provider speed
+- **Flow Builder** — Visual canvas for multi-page user journey analysis. Connect pages, add sticky notes, run cross-page UX evaluation, save & load multiple flows
+
+## Quick Start
+
+### Option A — Local AI (Free)
+
+**1. Install [Ollama](https://ollama.com)**
+
+```bash
+# macOS
+brew install ollama
+```
+
+**2. Pull a model**
+
+```bash
+ollama pull gemma4         # Gemma 4 — recommended
+ollama pull gemma4:e4b     # Gemma 4 E4B — smaller, faster
+ollama pull qwen3.5        # Qwen 3.5 — alternative
+```
+
+**3. Enable CORS**
+
+```bash
+# macOS
+launchctl setenv OLLAMA_ORIGINS "*"
+# Then quit and reopen Ollama
+```
+
+```bash
+# Linux
+export OLLAMA_ORIGINS="*" && ollama serve
+```
+
+```powershell
+# Windows
+[Environment]::SetEnvironmentVariable("OLLAMA_ORIGINS", "*", "User")
+# Then restart Ollama
+```
+
+> **Ollama updates may reset this setting.** If you get a CORS error after updating, repeat and restart. Enigma UX will detect this automatically and show a fix wizard.
+
+### Option B — Cloud API (BYOK)
+
+No local setup needed. Just enter your API key in Settings:
+
+| Provider | Models | Cost (Quick scan) |
+|:--|:--|:--|
+| **Google Gemini** | Gemini 2.5 Flash, Pro | ~$0.05 |
+| **OpenAI** | GPT-5.4, GPT-5.4-mini | ~$0.15 |
+| **Anthropic** | Claude Sonnet 4.6, Haiku 4.5 | ~$0.20 |
+
+### Install Extension
+
+**Option 1 — Chrome Web Store** (recommended for Chrome)
+
+[**Install from Chrome Web Store**](https://github.com/karanglobalseo-blip/enigma-ux)
+
+**Option 2 — From Source (Chrome or Edge)**
+
+1. Clone: `git clone https://github.com/karanglobalseo-blip/enigma-ux.git`
+2. Run `npm install && npm run build` for Chrome, or `npm install && npm run build:edge` for Edge
+3. Open `chrome://extensions` in Chrome or `edge://extensions` in Microsoft Edge
+4. Enable **Developer mode**
+5. Click **Load unpacked** and select the repository's `extension/` folder
+
+The Edge build uses the same Chromium-compatible Manifest V3 bundle as Chrome. Edge 116 or later is recommended because Enigma UX uses the browser Side Panel API.
+
+### Analyze
+
+1. Navigate to any website
+2. Open Enigma UX Side Panel
+3. Select mode (Quick / Deep / Custom)
+4. Click **"Analyze Page"**
+5. View results, filter issues, export as PDF or Markdown
+
+## Vision Analysis
+
+When enabled, Enigma UX captures a full-page screenshot and sends it alongside the DOM data to vision-capable AI models. This enables:
+
+- **Visual hierarchy analysis** — Are headings and CTAs visually prominent?
+- **Color harmony** — Do colors work well together?
+- **Layout & spacing** — Is whitespace balanced and elements aligned?
+- **CTA visibility** — Are call-to-action buttons discoverable?
+- **Typography** — Is text readable at appropriate sizes?
+
+Toggle in **Settings → Analysis → Screenshot Analysis**.
+
+For complementary text and visual reasoning, enable **Settings → Analysis → Dual-model analysis**.
+Configure the text model (typically Ollama) and vision model (typically NVIDIA NIM), then provide
+the NVIDIA API key. The extension keeps the text and vision findings labeled by source and can
+return a partial report if one provider is unavailable.
+
+## Flow Builder
+
+The Flow Builder lets you map and analyze complete user journeys across multiple pages:
+
+- **Visual Canvas** — Drag-and-drop page nodes on a Figma-style dotted canvas
+- **Page Connections** — Draw connectors between pages to define the user flow
+- **Sticky Notes** — Attach context notes to pages for the AI to consider during analysis
+- **Cross-Page Analysis** — AI evaluates navigation consistency, visual coherence, flow logic, and terminology across all pages
+- **Multi-Flow Saves** — Save, name, load, and delete multiple flows independently
+- **Terminal Logs** — Real-time analysis progress shown in a floating terminal
+- **Session Tracking** — Each analysis gets a unique session ID to prevent stale results
+
+Open the Flow Builder from the extension menu or right-click context menu on any page.
+
+## Architecture
+
+```
+Extension (Chrome Side Panel)
+    ↕ messages
+Service Worker (Background)
+    ↕ fetch
+Content Script (DOM Extraction) ←→ Active Page
+    ↕
+AI Provider:
+  ├── Ollama (localhost:11434) — Local, free
+  ├── Gemini API — Cloud, BYOK
+  ├── OpenAI API — Cloud, BYOK
+  └── Claude API — Cloud, BYOK
+```
+
+- **Content Script** extracts DOM structure, accessibility data, navigation, and content metrics
+- **Service Worker** orchestrates: scanning → screenshot → AI evaluation → cost calc → report
+- **Side Panel** (Lit Web Components) provides premium dark-themed UI
+- **Overlay Manager** injects page overlays for heatmap, highlight, and annotation features
+- **Vision** captures full-page JPEG (scroll + stitch) for multimodal analysis
+
+## Project Structure
+
+```
+Enigma UX/
+├── extension/                  # Chrome Extension (load this in Chrome)
+│   ├── manifest.json           # Manifest V3
+│   ├── background/             # Service Worker
+│   ├── content/                # Page scanning content script
+│   ├── sidepanel/              # Side Panel UI (HTML + CSS + bundled JS)
+│   ├── core/                   # Business logic modules
+│   │   ├── analyzer.js         # Analysis orchestrator
+│   │   ├── ai-client.js        # AI provider abstraction
+│   │   ├── providers.js        # Ollama, OpenAI, Gemini, Claude adapters
+│   │   ├── heuristics.js       # Prompt builder + JSON parser
+│   │   ├── screenshot.js       # Full-page capture + annotated screenshots
+│   │   ├── flow-manager.js     # Multi-page flow analysis orchestrator
+│   │   ├── cost-calculator.js  # Token cost estimation
+│   │   └── report-generator.js # Markdown + JSON report
+│   ├── rules/                  # Heuristic rule definitions (JSON)
+│   ├── assets/                 # Icons and logo
+│   └── _locales/               # i18n (en, tr)
+├── src/                        # Source code (Lit components)
+│   └── sidepanel/
+│       ├── app.js              # Root component
+│       └── components/         # Scanner, Report, Settings, Score
+├── website/                    # Landing page (Enigma UX)
+└── docs/                       # Documentation
+```
+
+## Page Overlay System
+
+After analysis, Enigma UX can interact with the page directly:
+
+- **Hover-to-Highlight** — Hover an issue in the report → the affected element is highlighted on the page with a severity-colored border and tooltip.
+- **Heatmap Toggle** — Switch on from the report to render a canvas-based severity heatmap over the page.
+- **Annotated Screenshot** — Capture a viewport screenshot with numbered markers at each issue location.
+
+The overlay system uses a self-contained content script (`overlay-manager.js`) injected on demand via `chrome.scripting.executeScript`.
+
+## Development
+
+```bash
+# Install dependencies
+npm install
+
+# Build Side Panel bundle
+npm run build
+
+# Watch mode (auto-rebuild on changes)
+npm run dev
+
+# Lint extension
+npm run lint:ext
+
+# Code formatting
+npm run format
+```
+
+After building, load the `extension/` folder in Chrome or Microsoft Edge as an unpacked extension.
+
+## Contributing
+
+We welcome contributions! See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for guidelines.
+
+**Ways to contribute:**
+- Report bugs
+- Suggest features
+- Add new heuristic rule sets (e.g., e-commerce, SaaS)
+- Add translations
+- Improve documentation
+
+## License
+
+[MIT License](LICENSE) — free to use, modify, and distribute.
+
+## Security & Privacy
+
+- **Privacy-first:** Local analysis via Ollama never leaves your machine. Cloud providers use your own API key directly — no middleman.
+- **BYOK model:** API keys are stored in Chrome's sandboxed local storage, never transmitted to third parties.
+- **Security policy:** Found a vulnerability? See [SECURITY.md](SECURITY.md).
+- **Automated security:** Dependabot, CodeQL, and OpenSSF Scorecard for continuous monitoring.
+- **No telemetry:** Enigma UX does not collect usage data, analytics, or telemetry of any kind.
+
+## Roadmap
+
+### Done
+- [x] MVP: Chrome Extension + Ollama + Nielsen 10 Heuristics
+- [x] BYOK API Key support (OpenAI, Gemini, Claude)
+- [x] PDF report export
+- [x] Code fix suggestions (before/after)
+- [x] Priority matrix (Quick Wins, Critical, Easy Fixes)
+- [x] Vision analysis (screenshot + DOM)
+- [x] Real-time cost estimation
+- [x] WCAG full audit module (axe-core)
+- [x] Custom synthetic profiles
+- [x] Issue heatmap overlay
+- [x] Hover-to-highlight on page
+- [x] Annotated screenshots
+- [x] Ollama CORS auto-diagnostics & fix wizard
+
+### v1.9.0 (Current)
+- [x] Multi-page user flow analysis (Flow Builder)
+- [x] Heatmap visualization improvements (gradient, legend, pulse animations)
+- [x] Chrome Web Store rating prompt
+- [x] Privacy policy update (Flow Analysis, BYOK transparency, developer info)
+
+### Future
+- [ ] **Enigma UX insights** — Auto-fetched research library from NNGroup and Baymard Institute; AI uses latest UX research findings during analysis for evidence-based recommendations
+- [ ] Walkthrough mode (guided issue tour on page)
+- [ ] Sectoral rule packs (e-commerce, fintech, SaaS)
+- [ ] Enhanced reporting (richer PDF/Markdown templates)
+
+---
+
+<p align="center">
+  Made by <a href="https://github.com/ufhouck">Ufuk Aydın</a> · <a href="https://github.com/Enigma UX">Enigma UX</a>
+</p>
